@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Electron Go Proxy Lab</title>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="panel">
+        <header>
+          <p class="eyebrow">Local Sidecar Lifecycle</p>
+          <h1>Electron Go Proxy Lab</h1>
+          <p class="lede">
+            Start a Go helper process, wait for its JSON ready handshake, call its health endpoint,
+            and stop it without leaving orphan processes.
+          </p>
+        </header>
+
+        <div class="actions">
+          <button id="start">Start</button>
+          <button id="health">Health</button>
+          <button id="stop">Stop</button>
+        </div>
+
+        <dl class="status-grid">
+          <div>
+            <dt>State</dt>
+            <dd id="state">idle</dd>
+          </div>
+          <div>
+            <dt>Port</dt>
+            <dd id="port">-</dd>
+          </div>
+          <div>
+            <dt>PID</dt>
+            <dd id="pid">-</dd>
+          </div>
+          <div>
+            <dt>Version</dt>
+            <dd id="version">-</dd>
+          </div>
+        </dl>
+
+        <pre id="output" aria-live="polite">Ready.</pre>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+out/
+resources/bin/
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example

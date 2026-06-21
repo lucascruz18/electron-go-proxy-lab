@@ -1,0 +1,26 @@
+{
+  "name": "electron-go-proxy-lab",
+  "version": "0.1.0",
+  "description": "Sanitized Electron + Go sidecar lifecycle lab.",
+  "private": true,
+  "main": "./out/main/index.js",
+  "scripts": {
+    "dev": "npm run build:sidecar:current && electron-vite dev",
+    "build": "npm run typecheck && npm run build:sidecar:current && electron-vite build",
+    "preview": "electron-vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json --composite false && tsc --noEmit -p tsconfig.web.json --composite false",
+    "build:sidecar:current": "bash proxy/scripts/build-current.sh",
+    "build:sidecar:all": "bash proxy/scripts/build-all.sh"
+  },
+  "dependencies": {
+    "@electron-toolkit/preload": "^3.0.2",
+    "@electron-toolkit/utils": "^4.0.0"
+  },
+  "devDependencies": {
+    "@electron-toolkit/tsconfig": "^2.0.0",
+    "electron": "^40.0.0",
+    "electron-vite": "^5.0.0",
+    "typescript": "^5.9.0",
+    "vite": "^6.0.0"
+  }
+}
